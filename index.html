@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frank и Шашлыкофф</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: деловое сравнение двух ресторанных приложений, по фактам с экранов
+   IDEA: разворот «лицом к лицу» — чёрно-красный Frank против бело-оранжевого Шашлыкофф
+   PICTURE: два телефона рядом в шапке, дальше пары экранов по темам
+   COLOUR and TYPE: Frank #111/#d6322b, Шашлыкофф белый/#ef7d2d; Oswald + Inter
+   LAYOUT: шапка-сравнение, таблица отличий, темы с экранами двух колонок, блок выводов */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#121212);--panel:light-dark(#fff,#1c1c1c);--ink:light-dark(#171717,#efefef);
+--mute:light-dark(#5d5d5d,#a9a9a9);--line:light-dark(#e3dfd9,#2c2c2c);--fr:#d6322b;--sh:#ef7d2d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0;text-transform:uppercase}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header{display:grid;grid-template-columns:1fr 1fr}
+header>div{padding:clamp(28px,4vw,56px) max(5vw,16px);display:flex;gap:24px;align-items:center}
+.hf{background:#111;color:#fff}.hs{background:#fff4ea;color:#1d1d1d}
+header img{width:150px;flex:none;border-radius:20px;box-shadow:0 16px 36px rgba(0,0,0,.35)}
+header h1{font-size:clamp(30px,4vw,46px)}.hf h1{color:#fff}.hf h1 b{color:var(--fr)}.hs h1 b{color:var(--sh)}
+header p{margin:10px 0 0;font-size:15px}.hf p{color:#cfcfcf}.hs p{color:#5a4b3f}
+.find{background:var(--panel);border-bottom:1px solid var(--line)}
+.find h2{font-size:clamp(26px,3vw,36px);text-transform:none}
+.find p{max-width:75ch;color:var(--mute);margin:12px 0 0}
+table{width:100%;border-collapse:collapse;margin-top:24px;background:var(--panel);border-radius:14px;overflow:hidden}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-family:Oswald,sans-serif;font-size:17px}
+th.f{color:var(--fr)}th.s{color:var(--sh)}td:first-child{font-weight:600;width:20%}
+.topic h2{font-size:clamp(26px,3vw,36px)}
+.topic .lead{color:var(--mute);max-width:72ch;margin:8px 0 22px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;border-top:5px solid}
+.side.f{border-top-color:var(--fr)}.side.s{border-top-color:var(--sh)}
+.side h3{font-size:20px;margin-bottom:10px}.side.f h3{color:var(--fr)}.side.s h3{color:var(--sh)}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.shots figure{flex:none;width:180px;margin:0;scroll-snap-align:start}
+.shots img{width:100%;border-radius:18px;display:block;border:1px solid var(--line)}
+.shots figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.side ul{margin:12px 0 0;padding-left:18px}.side li{margin:5px 0;font-size:15px}
+.topic+.topic{border-top:1px solid var(--line)}
+.take{background:#111;color:#fff}.take h2{color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:20px}
+.card{background:#1e1e1e;border-radius:16px;padding:18px;border-left:4px solid var(--sh)}
+.card h3{font-size:21px;color:#fff;margin-bottom:6px}.card p{margin:0;color:#cfcfcf}
+.card em{display:block;font-style:normal;margin-top:10px;color:var(--sh);font-weight:600;font-size:14px}
+.src{color:#9a9a9a;font-size:13px;margin-top:24px}
+@media(max-width:860px){header,.duo{grid-template-columns:1fr}}
+@media(max-width:600px){header img{width:110px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--mute)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hf"><img src="img/f-4z6jnx.jpg" alt="Главная Frank"><div><h1>Frank <b>by Баста</b></h1><p>Персонаж, игра и характер. Один длинный экран без нижнего меню.</p></div></div>
+  <div class="hs"><img src="img/s-x4ppfx.jpg" alt="Главная Шашлыкофф"><div><h1>Шашлык<b>off</b></h1><p>Удобный заказ и скидки. Классические 5 вкладок, всё по делу.</p></div></div>
+</header>
+
+<div class="band find"><div class="wrap">
+  <h2>Оба держат клиента бонусами, но Frank превращает их в игру, а Шашлыкофф просто считает</h2>
+  <p>Прошёл оба приложения на твоём iPhone 7 декабря 2026. Ничего не заказывал и бонусы не тратил. В Frank за баллами стоит персонаж-динозавр, уровни, достижения и магазин подарков. В Шашлыкофф бонусы — это процент и таблица операций, а правила написаны юридическим текстом.</p>
+  <table class="stack"><thead><tr><th>Что</th><th class="f">Frank</th><th class="s">Шашлыкофф</th></tr></thead><tbody id="cmp"></tbody></table>
+</div></div>
+
+<main id="topics"></main>
+
+<section class="band topic" id="spend"><div class="wrap">
+  <h2>Как списываются бонусы</h2>
+  <p class="lead">По правилам и ответам на вопросы внутри приложений, 07.12.2026. Главное отличие: в Шашлыкофф бонусами можно сразу оплатить часть чека, а во Frank рибсы на старте меняются только на подарки из каталога.</p>
+  <table class="stack"><thead><tr><th>Правило</th><th class="f">Frank</th><th class="s">Шашлыкофф</th></tr></thead><tbody id="spendt"></tbody></table>
+  <p class="lead" style="margin-top:14px;font-size:14px">Не нашёл: какой порог у уровня Rapstar во Frank и какую долю чека там можно оплатить рибсами. В приложении таблицы уровней нет, сайт Frank во время проверки не открывался. В истории Шашлыкофф есть два вида списаний, «Снятие средств» и «Оплата бонус скидкой». Чем они отличаются, в правилах не сказано.</p>
+</div></section>
+
+<div class="band take"><div class="wrap">
+  <p class="src" style="margin:0">Источник: скриншоты экранов приложений Frank by Баста и Шашлыкофф с твоего iPhone, 07.12.2026. Цены и проценты взяты с экранов на эту дату.</p>
+</div></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=[
+ ['Навигация','Один длинный экран: шапка с персонажем, акции, «Где будем есть?», меню','5 вкладок: Главная, Каталог, Корзина, История, Ещё'],
+ ['Бонусы','«Рибсы»: 5% на уровне Freshman, 7% на следующем уровне Freestyler','Уровень 4: 15% от чека в бонусы, бонусами до 15% оплаты'],
+ ['Как видно прогресс','Шкала «Ещё 1 520 ₽ до уровня Freestyler» (3 480 из 5 000 ₽)','Только номер уровня и таблица начислений и списаний'],
+ ['Игра','14 достижений с заданиями (например, «5 самовывозов от 1 500 ₽»)','Нет'],
+ ['На что тратить','Каталог подарков: комикс 300, фри 380, коул слоу 390 рибсов','Скидка на заказ или в баре'],
+ ['Стимул к самовывозу','Достижение «Пикапер»','Самовывоз −20%, на каждой карточке две цены'],
+ ['Срочность','Нет','«Блюдо дня» со скидкой 10% и таймером обратного отсчёта'],
+ ['Тон','На «ты», шутки: «путь к сердцу лежит через рёбра»','Нейтральный, правила — юридический текст']
+];
+document.getElementById('cmp').innerHTML=C.map(([a,b,c])=>`<tr><td data-l="Что">${esc(a)}</td><td data-l="Frank">${esc(b)}</td><td data-l="Шашлыкофф">${esc(c)}</td></tr>`).join('');
+const T=[
+ {h:'Главная',lead:'Что человек видит первым.',
+  f:{s:[['f-4z6jnx','Шапка: персонаж, рибсы, достижение'],['f-jey4y0','«Где будем есть?» и «Заказать снова»'],['f-2u5p1l','Меню: рёбра 950–1 850 ₽']],n:['Первым делом не еда, а твой статус: динозавр в кепке Freshman и 173 рибса.','Первая вкладка меню — «Заказать снова», то есть повтор прошлого заказа.']},
+  s:{s:[['s-x4ppfx','Адрес, бонусы, 3 кнопки, хиты'],['s-n3aulr','Хиты продаж и «Перейти в каталог»'],['s-u825hq','«Я в баре»: накопить или списать']],n:['Три большие кнопки: Доставка, Самовывоз −20%, Я в баре.','На карточке блюда сразу две цены: самовывоз 237,6 ₽ и доставка 297 ₽.','«Блюдо дня» с таймером до конца акции.']}},
+ {h:'Бонусная программа',lead:'Как удерживают клиента.',
+  f:{s:[['f-k6fja5','Фрэнк клуб: уровень и прогресс'],['f-2yty7u','До следующего уровня ещё 1 520 ₽'],['f-n2yh48','Обмен рибсов на подарки'],['f-cuywnu','Вопросы простым языком']],n:['Своя валюта со своим названием — «рибсы».','Шкала до следующего уровня подталкивает заказать ещё.','Тратятся на конкретные вещи: комикс, гарнир. Понятнее, чем «скидка».']},
+  s:{s:[['s-j42hy4','Уровень 4, 15%, история баллов'],['s-si2mz8','Правила: юридический текст'],['s-i97317','Меню «Ещё»']],n:['Условия щедрее (15% против 5–7%), но поданы сухо.','Правила — сплошной текст с ОГРН и терминами.','В «Ещё» есть раздел «Франшиза»: приложение работает и на поиск партнёров.']}},
+ {h:'Игра и поводы',lead:'Чем ещё возвращают человека.',
+  f:{s:[['f-u8n9am','Достижения 1 из 14'],['f-fu00om','Задание «Пикапер» и награда'],['f-2zizze','Удвоенный кэшбэк на день рождения'],['f-w93rz3','Электронный сертификат']],n:['Достижения разбиты на темы: рестораны, десерты, рёбра, отзывы.','День рождения: двойные рибсы 3 дня до и 3 дня после.','Сертификат: «другу, коллеге, близкому — или себе».']},
+  s:{s:[['s-ycjxza','Новости и акции с датами'],['s-bvmyse','Каталог с хитами'],['s-kjn9pw','История: «Нет заказов»']],n:['Поводы — новости о меню: «Новое меню», «Возвращение легенд», бизнес-ланч.','История заказов пустая, хотя бонусы списывались: значит, в баре ты бываешь без заказа через приложение.']}},
+ {h:'Как оформить заказ',lead:'Выбор способа получить еду.',
+  f:{s:[['f-r04oro','«Варианты такие»: доставка, самовывоз, бронь']],n:['Окно с заголовком «Варианты такие»: доставка от 45 минут, самовывоз, бронь стола.','Бронь стола прямо из приложения.']},
+  s:{s:[['s-x4ppfx','Способ выбран на главной кнопками']],n:['Способ выбран сразу на главной, адрес самовывоза в шапке.','Скидка за самовывоз видна на кнопке, а не в правилах.']}}
+];
+const P=[
+ ['Курс','1 рибс — в каталоге подарков, не в рублях: комикс 300, фри 380, коул слоу 390','1 бонус = 1 ₽'],
+ ['Сколько начисляют','Freshman 5%, Freestyler 7% (с 5 000 ₽ заказов)','Уровень 1 — 5%, 2 — 7% (с 15 000 ₽), 3 — 12% (с 40 000 ₽), 4 — 15% (с 60 000 ₽) за полгода'],
+ ['Чем можно оплатить','На начальных уровнях — только обмен на позиции из каталога «Обмен рибсов»','Частью любого чека: в баре, на доставке, на самовывозе'],
+ ['Оплата части чека','Только с уровня Rapstar и выше: тогда в корзине появляется опция оплатить часть рибсами','До 15% суммы чека, на бизнес-ланч до 10%'],
+ ['Ограничения','Подарок за рибсы в ресторане добавляется только к заказу от 500 ₽','Не сочетается со скидками, акциями и промокодами. Бизнес-ланч бонусами — только в зале'],
+ ['Как списать в зале','Через приложение: нажать на Дино в клубной карточке, раздел «Обмен рибсов»','Сказать администратору до оплаты и показать семизначный код из приложения («Я в баре» → «Списать бонусы»)'],
+ ['Как списать онлайн','Опция в корзине (с Rapstar) или подарок из каталога','При оформлении выбрать «Оплатить бонусами»'],
+ ['Копятся ли с такого чека','Не сказано','Нет: по чеку со списанием бонусы не начисляются'],
+ ['Сгорание','Через 6 месяцев без покупок с начислением или списанием','Срок в правилах не указан; организатор вправе его менять'],
+ ['Перенос другому','Нельзя, только со своего старого аккаунта на новый','Нельзя продать, передать или уступить']
+];
+document.getElementById('spendt').innerHTML=P.map(([a,b,c])=>`<tr><td data-l="Правило">${esc(a)}</td><td data-l="Frank">${esc(b)}</td><td data-l="Шашлыкофф">${esc(c)}</td></tr>`).join('');
+const side=(k,o,t)=>`<div class="side ${k}"><h3>${t}</h3><div class="shots">${o.s.map(([f,c])=>`<figure><img loading="lazy" src="img/${f}.jpg" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div><ul>${o.n.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`;
+document.getElementById('topics').innerHTML=T.map(t=>`<section class="band topic"><div class="wrap"><h2>${esc(t.h)}</h2><p class="lead">${esc(t.lead)}</p><div class="duo">${side('f',t.f,'Frank')}${side('s',t.s,'Шашлыкофф')}</div></div></section>`).join('');
+
+}
+</script>
+</body>
+</html>
